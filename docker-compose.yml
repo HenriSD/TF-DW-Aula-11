@@ -1,3 +1,5 @@
+version: '3.8'
+
 services:
 
   #NODE WEB
@@ -14,6 +16,7 @@ services:
     depends_on:
       - postgres-container
     environment:
+      NODE_WEB_PORT: 3000
       POSTGRES_HOST: postgres_host
       POSTGRES_PORT: 5432
     restart: unless-stopped
@@ -50,7 +53,7 @@ services:
     ports:
       - "${POSTGRES_PORT}:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql  # <--- ALTERADO DE VOLTA PARA CUMPRIR A EXIGÊNCIA DA V18
       - ./docker/postgres/init:/docker-entrypoint-initdb.d
     networks:
       app-network:
